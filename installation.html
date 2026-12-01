@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation — Mont Ventoux Online</title>
+  <meta name="description" content="Télécharger et installer Mont Ventoux Online sur Windows : les étapes, l'avertissement de Windows expliqué, et comment vérifier le fichier.">
+  <link rel="icon" type="image/png" href="img/icone.png">
+  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="canonical" href="https://montventouxonline.fr/installation.html">
+  <link rel="alternate" hreflang="fr" href="https://montventouxonline.fr/installation.html">
+  <link rel="alternate" hreflang="en" href="https://montventouxonline.fr/en-installation.html">
+  <link rel="alternate" hreflang="x-default" href="https://montventouxonline.fr/installation.html">
+  <meta property="og:title" content="Installation — Mont Ventoux Online">
+  <meta property="og:description" content="Télécharger et installer Mont Ventoux Online sur Windows : les étapes, l'avertissement de Windows expliqué, et comment vérifier le fichier.">
+  <meta property="og:image" content="https://montventouxonline.fr/img/hero.jpg">
+  <meta property="og:url" content="https://montventouxonline.fr/installation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mont Ventoux Online">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="chatbot/mvo-chatbot.css?v=1">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/icone.png" alt="">Mont Ventoux Online</a>
+    <nav class="main" id="nav">
+      <a href="index.html#ventoux">Le Géant</a>
+      <a href="histoire.html">Histoire</a>
+      <a href="index.html#parcours">Parcours</a>
+      <a href="index.html#tarifs">Tarifs</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div class="right">
+      <a class="lang" href="en-installation.html" hreflang="en">EN</a>
+      <button class="menu" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="legal install-page">
+  <div class="wrap">
+    <div class="kicker">Installation</div>
+    <h2>Installer Mont Ventoux Online</h2>
+    <p class="lead">Windows 10 ou 11, 64 bits. L'installation prend une minute et ne demande pas de droits d'administrateur.</p>
+    <div class="dl-box">
+      <span class="btn disabled" id="dl-btn" aria-disabled="true">Bientôt disponible</span>
+      <span class="dl-meta" id="dl-meta"></span>
+    </div>
+
+    <h3>Les étapes</h3>
+    <ol class="steps install">
+      <li><strong>Téléchargez l'installeur</strong>Votre navigateur peut indiquer que ce fichier « n'est pas couramment téléchargé » : choisissez « Conserver ».</li>
+      <li><strong>Ouvrez le fichier</strong>Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur ».</li>
+      <li><strong>Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même »</strong>Voir l'illustration ci-dessous.</li>
+      <li><strong>Suivez l'installation</strong>Le jeu s'ouvre ensuite depuis le menu Démarrer ou l'icône du bureau.</li>
+    </ol>
+
+    <figure class="smartscreen" aria-label="Illustration simplifiée : 1. « Informations complémentaires », 2. « Exécuter quand même ».">
+      <div class="ss-box">
+        <div class="ss-title">Windows a protégé votre ordinateur</div>
+        <p>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue…</p>
+        <p><span class="ss-link">Informations complémentaires</span><span class="ss-num">1</span></p>
+        <div class="ss-buttons"><span class="ss-btn run">Exécuter quand même<span class="ss-num">2</span></span><span class="ss-btn">Ne pas exécuter</span></div>
+      </div>
+      <figcaption>Illustration simplifiée : 1. « Informations complémentaires », 2. « Exécuter quand même ».</figcaption>
+    </figure>
+
+    <h3>Pourquoi cet avertissement ?</h3>
+    <p>Mont Ventoux Online est édité par une jeune entreprise vauclusienne qui n'a pas encore de certificat d'éditeur Microsoft (une signature payante). Windows affiche alors cet avertissement pour tout nouveau logiciel, le temps qu'il soit assez téléchargé. Chaque version est analysée par Microsoft Defender avant d'être publiée.</p>
+
+    <div id="check" hidden>
+      <h3>Vérifier le fichier (facultatif)</h3>
+      <p>Pour vous assurer que le fichier téléchargé est bien celui que nous avons publié, comparez son empreinte SHA-256 avec celle-ci :</p>
+      <pre class="hash" id="dl-hash"></pre>
+      <p>Dans PowerShell, depuis le dossier Téléchargements :</p>
+      <pre class="hash" id="dl-cmd"></pre>
+    </div>
+
+    <p>Un souci pendant l'installation ? <a href="contact.html?rubrique=technique">Écrivez-nous</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Mont Ventoux Online<br>Données : © OpenStreetMap contributors (ODbL), relief et photographies aériennes © IGN (Licence ouverte).</div>
+    <div><a href="https://www.strava.com/clubs/1096717" target="_blank" rel="noopener">Rejoignez le club Mont Ventoux Online sur Strava</a> · <a href="contact.html">Contact</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div>
+  </div>
+</footer>
+<script src="data/telechargement.js?v=1"></script>
+<script>
+(function () {
+  var d = window.MVO_DOWNLOAD;
+  if (!d || !d.file) return;
+  var meta = document.getElementById("dl-meta");
+  meta.textContent = "Version " + d.version + " • " + d.file + " • " + d.size_mb + " Mo";
+  if (d.url) {
+    var b = document.getElementById("dl-btn");
+    var a = document.createElement("a");
+    a.className = "btn"; a.href = d.url; a.textContent = "Télécharger";
+    b.replaceWith(a);
+  }
+  if (d.sha256) {
+    document.getElementById("check").hidden = false;
+    document.getElementById("dl-hash").textContent = d.sha256;
+    document.getElementById("dl-cmd").textContent = "Get-FileHash .\\" + d.file + " -Algorithm SHA256";
+  }
+})();
+</script>
+<script src="js/site.js?v=2"></script>
+<script src="chatbot/mvo-chatbot-core.js?v=1" defer></script>
+<script src="chatbot/mvo-chatbot.js?v=1" defer></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Pilotage — Mont Ventoux Online</title>
   <link rel="icon" type="image/png" href="img/icone.png">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=19">
   <style>
     .admin { padding: 32px 0 80px; }
     .admin h2 { margin-bottom: 4px; }
@@ -245,6 +245,7 @@
       <!-- Paiements -->
       <div data-panel="paiements" hidden>
         <div class="kpis" id="payKpis"></div>
+        <div class="card"><h3>Remboursements, litiges, prélèvements refusés</h3><div id="payIncidents"></div></div>
         <div class="card"><h3>Derniers paiements (30 jours)</h3><div id="payList"></div>
           <p class="muted" style="font-size: 14px">Avec Stripe Managed Payments, Stripe/Link est le revendeur : il encaisse, reverse la TVA et te verse le net.
             Les factures des clients et tes relevés sont dans le tableau de bord Stripe.</p></div>
@@ -685,12 +686,23 @@
     $("payKpis").innerHTML = [
       kpi("Encaissé ce mois-ci", eur(p.mois.total)), kpi("Paiements ce mois-ci", p.mois.nombre),
       kpi("Encaissé sur 30 jours", eur(p.j30.total)), kpi("Solde Stripe disponible", eur(p.solde.disponible)),
-    ].join("") + (p.mode === "test" ? '<div style="grid-column: 1 / -1; padding: 10px 14px"><span class="tag red">Mode test</span> <span class="muted">montants fictifs : Stripe n\'est pas encore en production.</span></div>' : "");
+    ].concat(p.mois.rembourse !== undefined ? [
+      kpi("Remboursé ce mois-ci", eur(p.mois.rembourse)), kpi("Net ce mois-ci", eur(p.mois.net)),
+      kpi("Remboursé sur 30 jours", eur(p.j30.rembourse)), kpi("Net sur 30 jours", eur(p.j30.net)),
+    ] : []).join("") + (p.mode === "test" ? '<div style="grid-column: 1 / -1; padding: 10px 14px"><span class="tag red">Mode test</span> <span class="muted">montants fictifs : Stripe n\'est pas encore en production.</span></div>' : "");
     $("payList").innerHTML = p.dernieres.length ? '<table class="list"><tr><th>Date</th><th>Facture</th><th>Type</th><th class="num">Montant</th></tr>' +
       p.dernieres.map(function (f) {
         var type = f.motif === "subscription_create" ? "Nouvel abonnement" : f.motif === "subscription_cycle" ? "Renouvellement" : (f.motif || "—");
         return "<tr><td>" + esc(dateFr(f.le)) + "</td><td>" + esc(f.numero || "—") + "</td><td>" + esc(type) + '</td><td class="num">' + esc(eur(f.montant)) + "</td></tr>";
       }).join("") + "</table>" : '<p class="muted">Aucun paiement sur les 30 derniers jours.</p>';
+    var types = { remboursement: "Remboursement total", remboursement_partiel: "Remboursement partiel", litige: "Litige", prelevement_refuse: "Prélèvement refusé" };
+    var inc = p.incidents || [];
+    $("payIncidents").innerHTML = inc.length ? '<table class="list"><tr><th>Date</th><th>Quoi</th><th class="num">Montant</th><th>Ce que le serveur a fait</th></tr>' +
+      inc.map(function (x) {
+        return "<tr><td>" + esc(dateFr(x.le)) + "</td><td><strong>" + esc(types[x.type] || x.type) + "</strong>" + (x.test ? ' <span class="tag red">test</span>' : "") +
+          '<br><span class="muted" style="font-size:13px">' + esc(x.detail || "") + " · " + esc(x.abonnement || "abonnement inconnu") + '</span></td><td class="num">' +
+          esc(eur(x.montant)) + "</td><td>" + esc(x.action || "") + "</td></tr>";
+      }).join("") + "</table>" : '<p class="muted">Aucun incident. Chacun est aussi envoyé par courriel à contact@.</p>';
   }
 
   // ---------- Échéances ----------

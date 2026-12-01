@@ -6,7 +6,7 @@
   <title>Mont Ventoux via Sault — Mont Ventoux Online</title>
   <meta name="description" content="Mont Ventoux via Sault on your smart trainer: 25.9 km, 1,210 m of climbing, lavender fields, the forest, Chalet Reynard and the scree up to the observatory.">
   <link rel="icon" type="image/png" href="img/icone.png">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=19">
   <meta property="og:title" content="Mont Ventoux via Sault — Mont Ventoux Online">
   <meta property="og:description" content="Mont Ventoux via Sault on your smart trainer: 25.9 km, 1,210 m of climbing, lavender fields, the forest, Chalet Reynard and the scree up to the observatory.">
   <meta property="og:image" content="https://montventouxonline.fr/img/maquette_sault.jpg">
@@ -19,6 +19,7 @@
   <meta property="og:site_name" content="Mont Ventoux Online">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="chatbot/mvo-chatbot.css?v=1">
 </head>
 <body>
 
@@ -30,7 +31,7 @@
       <a href="en-history.html">History</a>
       <a href="en.html#parcours">Routes</a>
       <a href="en.html#tarifs">Pricing</a>
-      <a href="en.html#faq">FAQ</a>
+      <a href="en-faq.html">FAQ</a>
     </nav>
     <div class="right">
       <a class="lang" href="sault.html" hreflang="fr" title="Version française">FR</a>
@@ -63,7 +64,7 @@
     <h2>What lies ahead</h2>
       <div class="feature reveal"><img src="img/sault_depart.jpg" alt="Leaving Sault on the Ventoux road" loading="lazy"><div><h3>Sault, 754 m</h3><p>You leave the hilltop village on the Ventoux road, between lavender and spelt fields. After a short descent the climb starts at 4 to 5%, as steady as a metronome.</p></div></div>
       <div class="feature reveal"><img src="img/sault_plateau.jpg?v=2" alt="Climbing through the forest" loading="lazy"><div><h3>The east-side forest</h3><p>A long stretch through the pine forest, never above 6%: perfect for a threshold session or a training plan.</p></div></div>
-      <div class="feature reveal"><img src="img/sault_chalet.jpg?v=2" alt="Chalet Reynard" loading="lazy"><div><h3>Chalet Reynard, 1,417 m</h3><p>At Chalet Reynard the Sault road joins the Bédoin road. The scenery changes at once: not a single tree left, the white scree and the summit straight ahead.</p></div></div>
+      <div class="feature reveal"><img src="img/sault_chalet.jpg" alt="Chalet Reynard" loading="lazy"><div><h3>Chalet Reynard, 1,417 m</h3><p>At Chalet Reynard the Sault road joins the Bédoin road. The scenery changes at once: not a single tree left, the white scree and the summit straight ahead.</p></div></div>
       <div class="feature reveal"><img src="img/sault_sommet.jpg?v=2" alt="The Tom Simpson memorial, the observatory in sight" loading="lazy"><div><h3>The last six kilometres</h3><p>Between 7 and 9% all the way, past the Tom Simpson memorial and the Col des Tempêtes, up to the observatory and its crowd.</p></div></div>
   </div>
 </section>
@@ -92,7 +93,7 @@
     <div class="gallery">
       <figure class="reveal d1"><img src="img/sault_depart.jpg" alt="Leaving Sault on the Ventoux road" loading="lazy"><figcaption>Leaving Sault on the Ventoux road</figcaption></figure>
       <figure class="reveal d2"><img src="img/sault_plateau.jpg?v=2" alt="Climbing through the forest" loading="lazy"><figcaption>Climbing through the forest</figcaption></figure>
-      <figure class="reveal d3"><img src="img/sault_chalet.jpg?v=2" alt="Chalet Reynard" loading="lazy"><figcaption>Chalet Reynard</figcaption></figure>
+      <figure class="reveal d3"><img src="img/sault_chalet.jpg" alt="Chalet Reynard" loading="lazy"><figcaption>Chalet Reynard</figcaption></figure>
       <figure class="reveal d1"><img src="img/sault_sommet.jpg?v=2" alt="The Tom Simpson memorial, the observatory in sight" loading="lazy"><figcaption>The Tom Simpson memorial, the observatory in sight</figcaption></figure>
       <figure class="reveal d2"><img src="img/sault_foret_haut.jpg" alt="The east-side forest from above" loading="lazy"><figcaption>The east-side forest from above</figcaption></figure>
       <figure class="reveal d3"><img src="img/maquette_sault.jpg" alt="Sault and the plateau from above" loading="lazy"><figcaption>Sault and the plateau from above</figcaption></figure>
@@ -114,10 +115,12 @@
 <footer>
   <div class="wrap">
     <div>© 2026 Mont Ventoux Online<br>Data: © OpenStreetMap contributors (ODbL), terrain and aerial imagery © IGN (Licence ouverte).</div>
-    <div><a href="https://www.facebook.com/profile.php?id=61596541846493" target="_blank" rel="noopener">Facebook</a> · <a href="en-contact.html">Contact</a> · <a href="en-legal-notice.html">Legal notice</a> · <a href="en-privacy.html">Privacy</a></div>
+    <div><a href="en-contact.html">Contact</a> · <a href="en-legal-notice.html">Legal notice</a> · <a href="en-privacy.html">Privacy</a></div>
   </div>
 </footer>
 <script src="data/versants.js?v=1"></script>
 <script src="js/site.js?v=2"></script>
+<script src="chatbot/mvo-chatbot-core.js?v=1" defer></script>
+<script src="chatbot/mvo-chatbot.js?v=1" defer></script>
 </body>
 </html>

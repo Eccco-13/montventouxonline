@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation — Mont Ventoux Online</title>
+  <meta name="description" content="Download and install Mont Ventoux Online on Windows: the steps, the Windows warning explained, and how to check the file.">
+  <link rel="icon" type="image/png" href="img/icone.png">
+  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="canonical" href="https://montventouxonline.fr/en-installation.html">
+  <link rel="alternate" hreflang="fr" href="https://montventouxonline.fr/installation.html">
+  <link rel="alternate" hreflang="en" href="https://montventouxonline.fr/en-installation.html">
+  <link rel="alternate" hreflang="x-default" href="https://montventouxonline.fr/installation.html">
+  <meta property="og:title" content="Installation — Mont Ventoux Online">
+  <meta property="og:description" content="Download and install Mont Ventoux Online on Windows: the steps, the Windows warning explained, and how to check the file.">
+  <meta property="og:image" content="https://montventouxonline.fr/img/hero.jpg">
+  <meta property="og:url" content="https://montventouxonline.fr/en-installation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mont Ventoux Online">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="chatbot/mvo-chatbot.css?v=1">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="en.html"><img src="img/icone.png" alt="">Mont Ventoux Online</a>
+    <nav class="main" id="nav">
+      <a href="en.html#ventoux">The Giant</a>
+      <a href="en-history.html">History</a>
+      <a href="en.html#parcours">Routes</a>
+      <a href="en.html#tarifs">Pricing</a>
+      <a href="en-faq.html">FAQ</a>
+    </nav>
+    <div class="right">
+      <a class="lang" href="installation.html" hreflang="fr">FR</a>
+      <button class="menu" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="legal install-page">
+  <div class="wrap">
+    <div class="kicker">Installation</div>
+    <h2>Installing Mont Ventoux Online</h2>
+    <p class="lead">Windows 10 or 11, 64-bit. Installation takes a minute and needs no administrator rights.</p>
+    <div class="dl-box">
+      <span class="btn disabled" id="dl-btn" aria-disabled="true">Coming soon</span>
+      <span class="dl-meta" id="dl-meta"></span>
+    </div>
+
+    <h3>The steps</h3>
+    <ol class="steps install">
+      <li><strong>Download the installer</strong>Your browser may say this file "isn't commonly downloaded": choose "Keep".</li>
+      <li><strong>Open the file</strong>On first launch, Windows may show "Windows protected your PC".</li>
+      <li><strong>Click "More info", then "Run anyway"</strong>See the illustration below.</li>
+      <li><strong>Follow the installer</strong>The game then opens from the Start menu or the desktop icon.</li>
+    </ol>
+
+    <figure class="smartscreen" aria-label="Simplified illustration: 1. "More info", 2. "Run anyway".">
+      <div class="ss-box">
+        <div class="ss-title">Windows protected your PC</div>
+        <p>Microsoft Defender SmartScreen prevented an unrecognised app from starting…</p>
+        <p><span class="ss-link">More info</span><span class="ss-num">1</span></p>
+        <div class="ss-buttons"><span class="ss-btn run">Run anyway<span class="ss-num">2</span></span><span class="ss-btn">Don't run</span></div>
+      </div>
+      <figcaption>Simplified illustration: 1. "More info", 2. "Run anyway".</figcaption>
+    </figure>
+
+    <h3>Why this warning?</h3>
+    <p>Mont Ventoux Online is published by a young company from the Vaucluse that does not have a Microsoft publisher certificate yet (a paid signature). Windows shows this warning for any new software until it has been downloaded enough. Every version is scanned with Microsoft Defender before release.</p>
+
+    <div id="check" hidden>
+      <h3>Check the file (optional)</h3>
+      <p>To make sure the downloaded file is the one we published, compare its SHA-256 fingerprint with this one:</p>
+      <pre class="hash" id="dl-hash"></pre>
+      <p>In PowerShell, from your Downloads folder:</p>
+      <pre class="hash" id="dl-cmd"></pre>
+    </div>
+
+    <p>Trouble installing? <a href="en-contact.html?rubrique=technique">Write to us</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Mont Ventoux Online<br>Data: © OpenStreetMap contributors (ODbL), terrain and aerial imagery © IGN (Licence ouverte).</div>
+    <div><a href="https://www.strava.com/clubs/1096717" target="_blank" rel="noopener">Join the Mont Ventoux Online club on Strava</a> · <a href="en-contact.html">Contact</a> · <a href="en-legal-notice.html">Legal notice</a> · <a href="en-privacy.html">Privacy</a></div>
+  </div>
+</footer>
+<script src="data/telechargement.js?v=1"></script>
+<script>
+(function () {
+  var d = window.MVO_DOWNLOAD;
+  if (!d || !d.file) return;
+  var meta = document.getElementById("dl-meta");
+  meta.textContent = "Version " + d.version + " • " + d.file + " • " + d.size_mb + " MB";
+  if (d.url) {
+    var b = document.getElementById("dl-btn");
+    var a = document.createElement("a");
+    a.className = "btn"; a.href = d.url; a.textContent = "Download";
+    b.replaceWith(a);
+  }
+  if (d.sha256) {
+    document.getElementById("check").hidden = false;
+    document.getElementById("dl-hash").textContent = d.sha256;
+    document.getElementById("dl-cmd").textContent = "Get-FileHash .\\" + d.file + " -Algorithm SHA256";
+  }
+})();
+</script>
+<script src="js/site.js?v=2"></script>
+<script src="chatbot/mvo-chatbot-core.js?v=1" defer></script>
+<script src="chatbot/mvo-chatbot.js?v=1" defer></script>
+</body>
+</html>
