@@ -7,7 +7,7 @@
 
   const STOP = {
     fr: 'a au aux avec ce ces cet cette comment dans de des du elle en est et etre il ils je jeu la le les leur lui ma mais me mes moi mon ne nos notre nous on ou par pas peut peux pour que quel quelle quelles quels qui sa se ses si son sont sur ta te tes toi ton tu un une vos votre vous y ca c d j l m n qu s t faut fait faire avoir avez ai as envoyer a-t-il est-ce estce puis peut-on bien tres plus moins quoi',
-    en: 'a an and are as at be but by can could do does for from game have how i if in is it its me my of on or our so that the their them there this to us was we what when where which who why will with you your yours does doesnt dont need work works working'
+    en: 'a an and are as at be but by can could do does for from game have how i if in is it its me my of on or our so that the their them there this to us was we what when where which who why will with you your yours does doesnt dont need work works working code'
   };
 
   // Mots de joueurs → mots présents dans la FAQ (après normalisation). Les clés sont des racines (6 lettres max).
@@ -47,7 +47,13 @@
       place: 'configuration', disque: 'configuration', ram: 'configuration', go: 'configuration', graphique: 'configuration',
       affiche: 'apparait', connecter: 'apparait', impossible: 'apparait',
       pote: 'plusieurs', potes: 'plusieurs', joueur: 'plusieurs', joueurs: 'plusieurs',
-      changer: 'autre pc', cle: 'autre pc', erreur: 'rembourser', vieux: 'configuration', portable: 'autre pc', record: 'classements', records: 'classements', perdue: 'ferme', revend: 'donnees', segment: 'classements', 99: 'abonnement', revendez: 'donnees'
+      changer: 'autre pc', cle: 'autre pc', erreur: 'rembourser', vieux: 'configuration', portable: 'autre pc', record: 'classements', records: 'classements', perdue: 'ferme', revend: 'donnees', segment: 'classements', 99: 'abonnement', revendez: 'donnees',
+      // 2/12 : difficulté, séances, vitesse, touches, télécommande
+      facile: 'difficulte pente', doux: 'difficulte pente', douce: 'difficulte pente', reglag: 'difficulte',
+      fracti: 'seances entrainement', interv: 'seances entrainement', seance: 'seances entrainement', erg: 'erg seances', ftp: 'ftp test seances', plan: 'plans entrainement',
+      lentem: 'vitesse calcule', vitess: 'vitesse calcule', vent: 'vitesse vent', poids: 'vitesse poids',
+      raccou: 'touches clavier', touche: 'touches clavier', camera: 'touches camera', photo: 'touches photo',
+      teleco: 'telephone telecommande', qr: 'telephone telecommande'
     },
     en: {
       price: 'subscription month', cost: 'subscription month', costs: 'subscription month', pay: 'subscription', much: 'subscription',
@@ -66,13 +72,15 @@
       record: 'leaderboards', time: 'leaderboards',
       virus: 'warning', smarts: 'warning', defend: 'warning', blocke: 'warning',
       privac: 'data', gdpr: 'data', sold: 'data', sell: 'data',
-      trial: 'free', demo: 'free', keyboa: 'without trainer',
+      trial: 'free', demo: 'free', keyboa: 'try without trainer',
       remove: 'uninstall', delete: 'uninstall', bug: 'report problem', issue: 'report problem',
       offlin: 'internet connection', wifi: 'internet',
       requirements: 'pc', requir: 'pc', spec: 'pc', specs: 'pc', graphics: 'pc', card: 'pc', ram: 'pc', disk: 'pc',
       jersey: 'available', pioneer: 'available', account: 'subscription work', expensive: 'subscription work', cheap: 'subscription work',
       antplus: 'compatible', heart: 'compatible', strap: 'compatible', money: 'refund', new: 'updates', lagging: 'smooth', compare: 'leaderboards',
-      change: 'another pc', key: 'another pc', come: 'available', support: 'contact', monthly: 'subscription work', times: 'leaderboards', idea: 'contact', message: 'contact'
+      change: 'another pc', key: 'another pc', come: 'available', support: 'contact', monthly: 'subscription work', times: 'leaderboards', idea: 'contact', message: 'contact',
+      easy: 'difficulty gradient', easier: 'difficulty gradient', erg: 'erg workouts', workou: 'workouts', ftp: 'ftp test workouts', plan: 'plans workouts', interv: 'workouts',
+      speed: 'speed calculate', wind: 'speed wind', weight: 'speed weight', shortc: 'keyboard shortcuts', camera: 'shortcuts camera', remote: 'phone remote'
     }
   };
 
