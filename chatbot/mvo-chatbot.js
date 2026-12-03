@@ -111,10 +111,14 @@
   }
 
   // ---------- Dialogue ----------
-  function showEntry(i, asked = true) {
+  // Longue réponse : on montre son début (la question), pas sa fin ; après les boutons ajoutés à la suite.
+  function toTop(el) {
+    requestAnimationFrame(() => { body.scrollTop += el.getBoundingClientRect().top - body.getBoundingClientRect().top - 8; });
+  }
+  function showEntry(i, asked = true, anchor = null) {
     const e = entries[i];
     pose('conseil');
-    if (asked) bubble(e.q, true);
+    if (asked) anchor = bubble(e.q, true);
     const copy = e.nodes.map(n => {
       const c = document.importNode(n, true);
       // Liens de la FAQ : relatifs à sa page d'origine ; les liens externes s'ouvrent à part.
@@ -126,7 +130,8 @@
       for (const s of c.querySelectorAll('script, style, iframe')) s.remove();
       return c;
     });
-    bubble(copy);
+    const answerEl = bubble(copy);
+    toTop(anchor || answerEl);
   }
 
   function answer(q) {
@@ -138,8 +143,9 @@
     if (r.kind === 'none') { pose('question'); bubble(T.none); choices([contactBtn(), { label: T.menu, fn: home }]); return; }
     const e = entries[r.best];
     pose('conseil');
-    bubble(e.q).classList.add('mvo-q');
-    showEntry(r.best, false);
+    const qEl = bubble(e.q);
+    qEl.classList.add('mvo-q');
+    showEntry(r.best, false, qEl);
     if (r.also.length) { bubble(T.also).classList.add('mvo-note'); choices(r.also.map(i => ({ label: entries[i].q, fn: () => showEntry(i) }))); }
     choices(footer().concat(contactBtn()));
   }
@@ -158,6 +164,7 @@
 
   function setOpen(open) {
     panel.hidden = !open;
+    root.classList.toggle('mvo-open', open);
     launch.setAttribute('aria-expanded', String(open));
     if (open) {
       load().then(() => { if (!body.children.length) home(); input.focus(); });
