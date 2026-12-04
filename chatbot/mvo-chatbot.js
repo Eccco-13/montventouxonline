@@ -76,12 +76,15 @@
     d.scrollIntoView({ block: 'nearest' });
     return d;
   }
+  // Seuls les derniers choix restent : un clic les retire (le choix s'affiche déjà en réponse),
+  // sinon un même bouton recliqué répétait la même réponse.
   function choices(items) {
+    body.querySelectorAll('.mvo-options').forEach(o => o.remove());
     const d = document.createElement('div');
     d.className = 'mvo-options';
     for (const it of items) {
       const el = document.createElement(it.href ? 'a' : 'button');
-      if (it.href) el.href = it.href; else { el.type = 'button'; el.addEventListener('click', it.fn); }
+      if (it.href) el.href = it.href; else { el.type = 'button'; el.addEventListener('click', () => { d.remove(); it.fn(); }); }
       el.textContent = it.label;
       d.append(el);
     }
