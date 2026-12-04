@@ -151,7 +151,7 @@
           <div class="funnel" id="funnel"></div>
           <p class="muted" style="font-size: 13px; margin: 8px 0 0">Les téléchargements GitHub sont ceux des versions publiées depuis le lancement (GitHub ne donne pas de date par téléchargement) ;
             les autres chiffres portent sur 30 jours. Les PC de développement (version « test ») ne sont pas de nouveaux joueurs.
-            Un taux n'apparaît que lorsque son dénominateur n'est pas nul et qu'il ne dépasse pas 100 % (liens directs vers l'installeur).</p></div>
+            Un taux n'apparaît que lorsque son dénominateur n'est pas nul ; quand les téléchargements dépassent les clics (liens directs vers l'installeur), l'étape montre leur nombre et leur origine.</p></div>
         <div class="kpis" id="audKpis"></div>
         <div class="card"><h3>Visiteurs par jour <span class="muted" style="font-size: 14px">(en clair : pages vues)</span></h3>
           <div class="bars" id="audBars"></div><div class="axis" id="audAxis"></div></div>
@@ -621,11 +621,13 @@
     var pct = function (num, den) { return den ? (num / den * 100) : null; };
     // Un taux d'étape au-delà de 100 % n'a pas de sens (liens directs vers l'installeur : e-mails, Facebook) : pas de taux.
     var pctEtape = function (num, den) { var v = pct(num, den); return v != null && v > 100 ? null : v; };
+    // Plus de téléchargements que de clics : on montre le nombre et sa répartition plutôt qu'un taux.
+    var detailTelechargement = function (gh, clics) { return gh > clics ? [String(gh), clics + " par le site, " + (gh - clics) + " par liens directs (e-mails, Facebook…)"] : null; };
     var fmt = function (v) { return v == null ? "—" : (v >= 10 || v === 0 ? Math.round(v) : v.toFixed(1).replace(".", ",")) + " %"; };
     // Repères (petit jeu indépendant, premiers mois) : à affiner avec tes propres chiffres.
     var ratios = [
       ["Site", "Intérêt pour le téléchargement", pct(clics, visiteurs), clics + " clics ÷ " + visiteurs + " visites", 5, 15],
-      ["Téléchargement", "Téléchargements aboutis", pctEtape(gh || 0, clics), (gh == null ? "?" : gh) + " GitHub ÷ " + clics + " clics" + ((gh || 0) > clics ? " (liens directs en plus des clics)" : ""), 60, 90],
+      ["Téléchargement", "Téléchargements aboutis", pctEtape(gh || 0, clics), (gh == null ? "?" : gh) + " GitHub ÷ " + clics + " clics", 60, 90, false, detailTelechargement(gh || 0, clics)],
       ["Activation", "PC lancés après téléchargement", pctEtape(nouveauxPc, gh || 0), nouveauxPc + " nouveaux PC ÷ " + (gh == null ? "?" : gh) + " téléchargements", 40, 70],
       ["Conversion", "Joueurs devenus abonnés", nouveauxAbos == null ? null : pct(nouveauxAbos, actifs30), (nouveauxAbos == null ? "?" : nouveauxAbos) + " abonnements ÷ " + actifs30 + " joueurs actifs", 2, 6],
       ["Churn", "Résiliations", pct(resil, base), resil + " résiliés ÷ " + base + " abonnements", null, null, true],
@@ -634,6 +636,7 @@
       var v = x[2], cls = "";
       if (v != null && x[6]) cls = v > 10 ? "bad" : v <= 5 ? "good" : "";
       else if (v != null && x[4] != null) cls = v < x[4] ? "bad" : v >= x[5] ? "good" : "";
+      if (x[7]) return '<div><span class="step">' + x[0] + "</span><strong>" + esc(x[7][0]) + "</strong><span>Téléchargements</span><span>" + esc(x[7][1]) + "</span></div>";
       return '<div class="' + cls + '"><span class="step">' + x[0] + "</span><strong>" + fmt(v) + "</strong><span>" + esc(x[1]) + "</span><span>" + esc(x[3]) + "</span></div>";
     }).join("");
   }
