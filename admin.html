@@ -690,9 +690,15 @@
       kpi("Remboursé ce mois-ci", eur(p.mois.rembourse)), kpi("Net ce mois-ci", eur(p.mois.net)),
       kpi("Remboursé sur 30 jours", eur(p.j30.rembourse)), kpi("Net sur 30 jours", eur(p.j30.net)),
     ] : []).join("") + (p.mode === "test" ? '<div style="grid-column: 1 / -1; padding: 10px 14px"><span class="tag red">Mode test</span> <span class="muted">montants fictifs : Stripe n\'est pas encore en production.</span></div>' : "");
-    $("payList").innerHTML = p.dernieres.length ? '<table class="list"><tr><th>Date</th><th>Facture</th><th>Type</th><th class="num">Montant</th></tr>' +
-      p.dernieres.map(function (f) {
-        var type = f.motif === "subscription_create" ? "Nouvel abonnement" : f.motif === "subscription_cycle" ? "Renouvellement" : (f.motif || "—");
+    // Paiements et remboursements mêlés, du plus récent au plus ancien ; un remboursement s'affiche en négatif.
+    var lignes = p.dernieres.map(function (f) { return { le: f.le, f: f }; })
+      .concat((p.remboursements || []).map(function (r) { return { le: r.le, r: r }; }))
+      .sort(function (x, y) { return String(y.le).localeCompare(String(x.le)); });
+    $("payList").innerHTML = lignes.length ? '<table class="list"><tr><th>Date</th><th>Facture</th><th>Type</th><th class="num">Montant</th></tr>' +
+      lignes.map(function (l) {
+        if (l.r) return "<tr><td>" + esc(dateFr(l.le)) + '</td><td>—</td><td><span class="tag red">' + "Remboursement" +
+          '</span></td><td class="num">− ' + esc(eur(l.r.montant)) + "</td></tr>";
+        var f = l.f, type = f.motif === "subscription_create" ? "Nouvel abonnement" : f.motif === "subscription_cycle" ? "Renouvellement" : (f.motif || "—");
         return "<tr><td>" + esc(dateFr(f.le)) + "</td><td>" + esc(f.numero || "—") + "</td><td>" + esc(type) + '</td><td class="num">' + esc(eur(f.montant)) + "</td></tr>";
       }).join("") + "</table>" : '<p class="muted">Aucun paiement sur les 30 derniers jours.</p>';
     var types = { remboursement: "Remboursement total", remboursement_partiel: "Remboursement partiel", litige: "Litige", prelevement_refuse: "Prélèvement refusé" };
