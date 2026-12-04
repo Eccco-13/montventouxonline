@@ -149,8 +149,9 @@
         </div>
         <div class="card"><h3>Entonnoir : du visiteur à l'abonné <span class="muted" style="font-size: 14px">(30 derniers jours)</span></h3>
           <div class="funnel" id="funnel"></div>
-          <p class="muted" style="font-size: 13px; margin: 8px 0 0">Les téléchargements GitHub sont un total depuis la première publication (GitHub ne donne pas de date par téléchargement) ;
-            les autres chiffres portent sur 30 jours. Un ratio n'apparaît que lorsque son dénominateur n'est pas nul.</p></div>
+          <p class="muted" style="font-size: 13px; margin: 8px 0 0">Les téléchargements GitHub sont ceux des versions publiées depuis le lancement (GitHub ne donne pas de date par téléchargement) ;
+            les autres chiffres portent sur 30 jours. Les PC de développement (version « test ») ne sont pas de nouveaux joueurs.
+            Un taux n'apparaît que lorsque son dénominateur n'est pas nul et qu'il ne dépasse pas 100 % (liens directs vers l'installeur).</p></div>
         <div class="kpis" id="audKpis"></div>
         <div class="card"><h3>Visiteurs par jour <span class="muted" style="font-size: 14px">(en clair : pages vues)</span></h3>
           <div class="bars" id="audBars"></div><div class="axis" id="audAxis"></div></div>
@@ -612,18 +613,20 @@
   function renderFunnel(r) {
     var ev = {}; (r.evenements || []).forEach(function (e) { ev[e.evenement] = e; });
     var visiteurs = r.periode.visites || 0, clics = ev.telechargement ? ev.telechargement.n : 0;
-    var gh = r.github && r.github.disponible ? r.github.total : null;
+    var gh = r.github && r.github.disponible ? (r.github.depuis_lancement != null ? r.github.depuis_lancement : r.github.total) : null;
     var j = data ? data.joueurs : {}, a = data ? data.abonnements : {}, p = data ? data.paiements : {};
     var nouveauxPc = j.nouveaux_30 || 0, actifs30 = j.j30 || 0;
     var nouveauxAbos = p && p.disponible ? (p.j30.premiers || 0) : null;
     var resil = a.resiliations_30 || 0, base = (a.actifs || 0) + resil;
     var pct = function (num, den) { return den ? (num / den * 100) : null; };
-    var fmt = function (v) { return v == null ? "—" : (v >= 10 ? Math.round(v) : v.toFixed(1)) + " %"; };
+    // Un taux d'étape au-delà de 100 % n'a pas de sens (liens directs vers l'installeur : e-mails, Facebook) : pas de taux.
+    var pctEtape = function (num, den) { var v = pct(num, den); return v != null && v > 100 ? null : v; };
+    var fmt = function (v) { return v == null ? "—" : (v >= 10 || v === 0 ? Math.round(v) : v.toFixed(1).replace(".", ",")) + " %"; };
     // Repères (petit jeu indépendant, premiers mois) : à affiner avec tes propres chiffres.
     var ratios = [
       ["Site", "Intérêt pour le téléchargement", pct(clics, visiteurs), clics + " clics ÷ " + visiteurs + " visites", 5, 15],
-      ["Téléchargement", "Téléchargements aboutis", pct(gh || 0, clics), (gh == null ? "?" : gh) + " GitHub ÷ " + clics + " clics", 60, 90],
-      ["Activation", "PC lancés après téléchargement", pct(nouveauxPc, gh || 0), nouveauxPc + " nouveaux PC ÷ " + (gh == null ? "?" : gh) + " téléchargements", 40, 70],
+      ["Téléchargement", "Téléchargements aboutis", pctEtape(gh || 0, clics), (gh == null ? "?" : gh) + " GitHub ÷ " + clics + " clics" + ((gh || 0) > clics ? " (liens directs en plus des clics)" : ""), 60, 90],
+      ["Activation", "PC lancés après téléchargement", pctEtape(nouveauxPc, gh || 0), nouveauxPc + " nouveaux PC ÷ " + (gh == null ? "?" : gh) + " téléchargements", 40, 70],
       ["Conversion", "Joueurs devenus abonnés", nouveauxAbos == null ? null : pct(nouveauxAbos, actifs30), (nouveauxAbos == null ? "?" : nouveauxAbos) + " abonnements ÷ " + actifs30 + " joueurs actifs", 2, 6],
       ["Churn", "Résiliations", pct(resil, base), resil + " résiliés ÷ " + base + " abonnements", null, null, true],
     ];
