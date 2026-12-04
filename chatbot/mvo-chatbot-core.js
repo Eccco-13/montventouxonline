@@ -76,7 +76,7 @@
       remove: 'uninstall', delete: 'uninstall', bug: 'report problem', issue: 'report problem',
       offlin: 'internet connection', wifi: 'internet',
       requirements: 'pc', requir: 'pc', spec: 'pc', specs: 'pc', graphics: 'pc', card: 'pc', ram: 'pc', disk: 'pc',
-      jersey: 'available', pioneer: 'available', account: 'subscription work', expensive: 'subscription work', cheap: 'subscription work',
+      jersey: 'available download', pioneer: 'available download', account: 'subscription work', expensive: 'subscription work', cheap: 'subscription work',
       antplus: 'compatible', heart: 'compatible', strap: 'compatible', money: 'refund', new: 'updates', lagging: 'smooth', compare: 'leaderboards',
       change: 'another pc', key: 'another pc', come: 'available', support: 'contact', monthly: 'subscription work', times: 'leaderboards', idea: 'contact', message: 'contact',
       easy: 'difficulty gradient', easier: 'difficulty gradient', erg: 'erg workouts', workou: 'workouts', ftp: 'ftp test workouts', plan: 'plans workouts', interv: 'workouts',
