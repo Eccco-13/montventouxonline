@@ -14,7 +14,7 @@ img{width:100%;max-width:900px;margin:0 auto;border-radius:10px;-webkit-touch-ca
 .ligne{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
 p{margin:0;color:#9a9da3;font-size:14px;text-align:center}#etat{font-size:16px;color:#f2f2f0}
 [hidden]{display:none!important}
-</style>  <link rel="stylesheet" href="chatbot/mvo-chatbot.css?v=2">
+</style>  <link rel="stylesheet" href="chatbot/mvo-chatbot.css?v=3">
 </head><body>
 <h1>MONT VENTOUX <i>ONLINE</i></h1>
 <p id="etat"></p><img id="photo" alt="" hidden>
@@ -50,5 +50,5 @@ $("fermer").onclick=function(){window.close()};
 (function appel(){if(recu)return;if(!window.opener||++essais>40)return echec();window.opener.postMessage({type:"mvo-pret"},"*");setTimeout(appel,200)})();
 })();
 </script><script src="chatbot/mvo-chatbot-core.js?v=1" defer></script>
-<script src="chatbot/mvo-chatbot.js?v=2" defer></script>
+<script src="chatbot/mvo-chatbot.js?v=3" defer></script>
 </body></html>

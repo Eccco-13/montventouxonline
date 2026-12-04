@@ -28,7 +28,7 @@
 #mvo-chatbot .mvo-form button{font:inherit;border:0;background:var(--yellow);color:#111;border-radius:12px;padding:9px 12px;font-weight:700;cursor:pointer}
 @media (max-width:480px){#mvo-chatbot{right:12px;bottom:12px}#mvo-chatbot .mvo-launch{width:62px;height:62px;border-radius:18px}
   /* Téléphone : plein écran (plus de page visible dessous), hauteur réelle même clavier ouvert, avatar caché. */
-  #mvo-chatbot .mvo-panel{position:fixed;inset:0;width:auto;height:100vh;height:100dvh;border-radius:0;border:0}
+  #mvo-chatbot .mvo-panel{position:fixed;inset:0;bottom:auto;width:auto;height:100vh;height:100dvh;border-radius:0;border:0}
   #mvo-chatbot.mvo-open .mvo-launch{display:none}}
 @media (prefers-color-scheme:dark){#mvo-chatbot{--panel:#202226;--bubble:#303239;--user:#514a20;--line:#444;--text:#f2f2f2;--link:#ffd400}
   #mvo-chatbot .mvo-form input{border-color:#555}}

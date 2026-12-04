@@ -162,12 +162,24 @@
     } })));
   }
 
+  // Téléphone : plein écran ajusté à la partie visible (le clavier réduit visualViewport, pas 100dvh),
+  // et pas de clavier ouvert d'office : on voit d'abord les thèmes.
+  const phone = () => window.matchMedia('(max-width:480px)').matches;
+  const vv = window.visualViewport;
+  function fit() {
+    if (!vv || panel.hidden || !phone()) { panel.style.height = panel.style.top = ''; return; }
+    panel.style.top = vv.offsetTop + 'px';
+    panel.style.height = vv.height + 'px';
+    body.scrollTop = body.scrollHeight;
+  }
+  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
   function setOpen(open) {
     panel.hidden = !open;
     root.classList.toggle('mvo-open', open);
     launch.setAttribute('aria-expanded', String(open));
+    fit();
     if (open) {
-      load().then(() => { if (!body.children.length) home(); input.focus(); });
+      load().then(() => { if (!body.children.length) home(); if (!phone()) input.focus(); });
     } else launch.focus();
   }
   launch.addEventListener('click', () => setOpen(panel.hidden));
