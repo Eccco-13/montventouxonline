@@ -654,7 +654,7 @@
         kpi("En ligne (5 dernières minutes)", r.en_ligne, r.en_ligne > 0),
         kpi("Visiteurs aujourd'hui", r.aujourdhui.visiteurs || 0), kpi("Pages vues aujourd'hui", r.aujourdhui.vues || 0),
         kpi("Visites sur la période", r.periode.visites || 0), kpi("Pages vues sur la période", r.periode.vues || 0),
-        kpi("Pages par visite", prof.pages_par_visite ? Number(prof.pages_par_visite).toFixed(1) : "—"),
+        kpi("Pages par visite", prof.pages_par_visite ? Number(prof.pages_par_visite).toFixed(1).replace(".", ",") : "—"),
         kpi("Clics « Télécharger »", ev.telechargement ? ev.telechargement.n : 0),
         kpi("Téléchargements (GitHub, total)", gh.disponible ? gh.total : "—"),
         kpi("Messages envoyés (site)", ev.contact ? ev.contact.n : 0),
