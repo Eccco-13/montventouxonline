@@ -6,7 +6,7 @@
   <title>Installation — Mont Ventoux Online</title>
   <meta name="description" content="Download and install Mont Ventoux Online on Windows: the steps, the Windows warning explained, and how to check the file.">
   <link rel="icon" type="image/png" href="img/icone.png">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
   <link rel="canonical" href="https://montventouxonline.fr/en-installation.html">
   <link rel="alternate" hreflang="fr" href="https://montventouxonline.fr/installation.html">
   <link rel="alternate" hreflang="en" href="https://montventouxonline.fr/en-installation.html">
@@ -49,6 +49,16 @@
       <span class="btn disabled" id="dl-btn" aria-disabled="true">Coming soon</span>
       <span class="dl-meta" id="dl-meta"></span>
     </div>
+    <form class="lien-pc notify-wrap" data-lien-pc novalidate>
+      <p class="lien-pc-t">On your phone? Get the link by e-mail to install the game on your PC.</p>
+      <div class="notify">
+        <input type="email" name="email" placeholder="Your e-mail" autocomplete="email" required aria-label="Your e-mail">
+        <input type="text" name="site" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+        <button class="btn" type="submit">Send</button>
+      </div>
+      <p class="notify-status" hidden></p>
+      <p class="notify-note">One e-mail with the link. We do not keep your address.</p>
+    </form>
 
     <h3>The steps</h3>
     <ol class="steps install">
@@ -132,7 +142,7 @@
   }
 })();
 </script>
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=4"></script>
 <script src="chatbot/mvo-chatbot-core.js?v=1" defer></script>
 <script src="chatbot/mvo-chatbot.js?v=4" defer></script>
 </body>

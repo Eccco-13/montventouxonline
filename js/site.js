@@ -176,6 +176,36 @@
         .catch(function () { b.disabled = false; pmsg("err", pm.err); });
     });
   }
+  // ------------------------------------------------------------------
+  // Visiteurs sur téléphone : « recevez le lien pour votre PC » (accueil et page Installation, 6/12/2026)
+  // ------------------------------------------------------------------
+  var lm = lang === "en"
+    ? { ok: "<b>Sent!</b> Open the e-mail on your PC to install the game. Nothing there? Check your spam folder.",
+        email: "Please check your e-mail address.", trop: "Too many requests from this connection: please try again in an hour.",
+        err: "Sending failed: please try again in a moment.", envoi: "Sending…" }
+    : { ok: "<b>C'est parti !</b> Ouvrez l'e-mail sur votre PC pour installer le jeu. Rien reçu ? Regardez dans les indésirables.",
+        email: "Vérifiez votre adresse e-mail.", trop: "Trop de demandes depuis cette connexion : réessayez dans une heure.",
+        err: "L'envoi n'a pas abouti : réessayez dans un instant.", envoi: "Envoi…" };
+  [].forEach.call(document.querySelectorAll("form[data-lien-pc]"), function (lf) {
+    var st = lf.querySelector(".notify-status");
+    var dire = function (cls, html) { st.hidden = false; st.className = "notify-status " + cls; st.innerHTML = html; };
+    lf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = lf.elements.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { dire("err", lm.email); lf.elements.email.focus(); return; }
+      var b = lf.querySelector("button[type=submit]");
+      b.disabled = true; dire("", lm.envoi);
+      fetch(SERVEUR_MVO + "/v1/lien-pc", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, langue: lang, site: lf.elements.site.value }) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (r) {
+          b.disabled = false;
+          if (r.ok) { lf.classList.add("done"); dire("ok", lm.ok); mesure("lien_pc"); return; }
+          dire("err", lm[r.erreur] || lm.err);
+        })
+        .catch(function () { b.disabled = false; dire("err", lm.err); });
+    });
+  });
   var presult = document.getElementById("pionnier-resultat");
   if (presult) {
     var qs = new URLSearchParams(location.search), n = parseInt(qs.get("n"), 10), etat = qs.get("etat");

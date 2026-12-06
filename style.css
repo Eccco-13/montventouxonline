@@ -447,3 +447,12 @@ kbd { display: inline-block; min-width: 1.6em; padding: 1px 7px; border-radius: 
 .aide-diag { display: block; margin: 22px 0; padding: 16px 18px; border-left: 4px solid var(--red); background: var(--bg-2); border-radius: var(--radius); line-height: 1.55; }
 .aide-diag strong { display: block; margin-bottom: 6px; }
 .faq-diag { margin: 14px 0 0; color: var(--muted); }
+
+/* Lien pour le PC, proposé aux visiteurs sur téléphone (6/12/2026) : on n'installe pas un jeu PC depuis un téléphone. */
+.lien-pc { display: none; max-width: 520px; margin: 18px 0 0; }
+@media (hover: none) and (pointer: coarse), (max-width: 720px) { .lien-pc { display: block; } }
+.lien-pc .lien-pc-t { margin: 0 0 10px; font-size: 15px; color: #e6e8eb; max-width: none; }
+.lien-pc .notify-status, .lien-pc .notify-note { margin: 8px 0 0; font-size: 13px; color: #9ea3ab; max-width: none; }
+.lien-pc .notify-status { font-size: 14.5px; color: #e6e8eb; }
+.lien-pc .notify-status.err { color: #ff9b8f; }
+.lien-pc.done .notify, .lien-pc.done .notify-note { display: none; }

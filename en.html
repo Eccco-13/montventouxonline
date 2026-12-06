@@ -6,7 +6,7 @@
   <title>Mont Ventoux Online — cycling simulator for smart trainers: Mont Ventoux and Provence</title>
   <meta name="description" content="Indoor cycling game and simulator for smart trainers: Mont Ventoux via Bédoin, Malaucène and Sault, the Dentelles, Gordes and the Via Venaissia, 27 real routes of the Vaucluse, Provence. IGN terrain, today's weather, ERG training. Free trial, even with the keyboard.">
   <link rel="icon" type="image/png" href="img/icone.png">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
   <meta property="og:title" content="Mont Ventoux Online">
   <meta property="og:description" content="The Giant of Provence and the whole Vaucluse, on your smart trainer.">
   <meta property="og:image" content="https://montventouxonline.fr/img/hero.jpg">
@@ -55,6 +55,16 @@
     <h1>The Ventoux is waiting for you. In your living room.</h1>
     <p>The hairpins of the Bédoin forest, the white scree above Chalet Reynard, the Nesque gorges, Gordes perched on its rock, the villages of the Dentelles: the Vaucluse rebuilt from real geographic data, for your smart trainer.</p>
     <a class="btn hero-dl" href="en-installation.html">Download for free</a>
+    <form class="lien-pc notify-wrap" data-lien-pc novalidate>
+      <p class="lien-pc-t">On your phone? Get the link by e-mail to install the game on your PC.</p>
+      <div class="notify">
+        <input type="email" name="email" placeholder="Your e-mail" autocomplete="email" required aria-label="Your e-mail">
+        <input type="text" name="site" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+        <button class="btn" type="submit">Send</button>
+      </div>
+      <p class="notify-status" hidden></p>
+      <p class="notify-note">One e-mail with the link. We do not keep your address.</p>
+    </form>
     <a class="after-card" href="#parcours">Explore the map ↓</a>
   </div>
 </div>
@@ -535,7 +545,7 @@
 })();
 </script>
 <script src="data/defis.js?v=1"></script>
-<script src="js/site.js?v=3"></script>
+<script src="js/site.js?v=4"></script>
 <script src="chatbot/mvo-chatbot-core.js?v=1" defer></script>
 <script src="chatbot/mvo-chatbot.js?v=4" defer></script>
 </body>
