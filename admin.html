@@ -15,13 +15,13 @@
     .admin button { font: inherit; font-weight: 700; color: #fff; background: var(--red); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
     .admin button.ghost { background: var(--bg-3); }
     .admin button.small { padding: 5px 12px; font-size: 14px; }
-    .groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 0; }
+    .groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 18px 0 0; }
     .groups button { background: var(--bg-2); color: var(--muted); border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px;
       font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .groups button .ico { font-size: 18px; letter-spacing: 0; }
     .groups button.on { color: #fff; border-color: var(--red); background: linear-gradient(180deg, rgba(227, 38, 43, 0.22), rgba(227, 38, 43, 0.06)); }
     .groups .badge { background: var(--red); color: #fff; border-radius: 999px; padding: 0 7px; font-size: 12px; letter-spacing: 0; }
-    @media (max-width: 640px) { .groups { grid-template-columns: 1fr 1fr; } .groups button { font-size: 13px; } }
+    @media (max-width: 640px) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } .groups button { font-size: 12px; letter-spacing: 0.02em; padding: 12px 6px; min-width: 0; overflow: hidden; } .groups button .ico { display: none; } }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 22px; border-bottom: 1px solid var(--line); }
     .tabs button[hidden] { display: none; }
     .tabs button { background: none; color: var(--muted); border-radius: 10px 10px 0 0; padding: 10px 14px; }
@@ -34,6 +34,15 @@
     .kpis div.alert { border-color: var(--red); }
     .kpis div.alert strong { color: #ff8a8d; }
     @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .parc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .parc-form .wide { grid-column: 1 / -1; }
+    .parc-form input:not([type=checkbox]) { width: 100%; box-sizing: border-box; min-width: 0; }
+    #parcListe { overflow-x: auto; }
+    @media (max-width: 700px) { .parc-form { grid-template-columns: 1fr; } }
+    .parc-form label.check { display: flex; gap: 8px; align-items: center; color: var(--muted); }
+    .etat { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; background: var(--bg-3); }
+    .etat.recu, .etat.en_cours { background: #3a4a6b; } .etat.fiche { background: #b07a12; } .etat.reponses, .etat.valide { background: #2f7a3a; }
+    .etat.integre { background: #1d5c8a; } .etat.erreur { background: var(--red); }
     .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
     .card h3 { margin: 0 0 10px; font-size: 18px; }
     .muted { color: var(--muted); }
@@ -112,6 +121,7 @@
         <button data-group="activite" class="on"><span class="ico">📊</span>Activité</button>
         <button data-group="gestion"><span class="ico">💳</span>Gestion</button>
         <button data-group="communication"><span class="ico">✉️</span>Communication<span class="badge" id="badgeGroup" hidden></span></button>
+        <button data-group="jeu"><span class="ico">🚴</span>Jeu</button>
         <button data-group="outils"><span class="ico">🔗</span>Outils</button>
       </nav>
       <nav class="tabs" id="tabs">
@@ -124,6 +134,7 @@
         <button data-tab="boite" data-group="communication">Boîte contact@<span class="badge" id="badgeBox" hidden></span></button>
         <button data-tab="ecrire" data-group="communication">Envoyer un mail</button>
         <button data-tab="messages" data-group="communication">Formulaire<span class="badge" id="badge" hidden></span></button>
+        <button data-tab="parcours" data-group="jeu">Parcours</button>
         <button data-tab="liens" data-group="outils">Liens utiles</button>
       </nav>
 
@@ -289,6 +300,34 @@
       </div>
 
       <!-- Liens utiles -->
+      <div data-panel="parcours" hidden>
+        <div class="card">
+          <h3>Déposer un nouveau parcours</h3>
+          <p class="muted small-note">Le parcours n'arrive <strong>pas</strong> tout de suite dans le jeu : la nuit, le PC fabrique son monde et sa
+            fiche de vérification ; tu réponds à la fiche ; chaque « faux » est corrigé et testé ; il part enfin avec la <strong>mise à jour</strong>
+            suivante. Vie privée : les 500 premiers et derniers mètres sont retirés <strong>dans ce navigateur</strong>, avant l'envoi
+            (seule la fin est gardée si elle arrive à un sommet).</p>
+          <form class="parc-form" id="parcForm">
+            <input type="file" id="parcGpx" accept=".gpx,application/gpx+xml" class="wide" required>
+            <input name="nom" placeholder="Nom affiché (ex. : Les Dentelles par Gigondas)" required maxlength="80">
+            <input name="court" placeholder="Identifiant (ex. : dentelles_gigondas)" required pattern="[a-z][a-z0-9_]{2,39}" title="minuscules, chiffres et _ (3 à 40)">
+            <input name="accroche" class="wide" placeholder="Phrase de présentation (ex. : Gigondas, le col du Cayron et Lafare)" maxlength="160">
+            <label class="check"><input type="checkbox" name="sommet"> L'arrivée est au sommet : ne pas couper la fin</label>
+            <label class="check"><input type="checkbox" name="vtt"> Sortie VTT (chemins et sentiers)</label>
+            <p class="muted wide" id="parcApercu">Choisis un fichier GPX.</p>
+            <div class="row wide" style="margin: 0"><button type="submit" id="parcEnvoyer" disabled>Déposer</button><span id="parcEtat"></span></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Parcours déposés</h3>
+          <div id="parcListe" class="muted">—</div>
+          <input type="file" id="parcReponses" accept=".json,application/json" hidden>
+          <p class="muted small-note">États : <span class="etat recu">reçu</span> → <span class="etat en_cours">fabrication</span> →
+            <span class="etat fiche">fiche à remplir</span> → <span class="etat reponses">réponses reçues</span> → <span class="etat valide">validé</span> →
+            <span class="etat integre">dans la mise à jour</span>. La fiche s'ouvre sur le PC : Documents\MVO\balayage_osm\fiche_…\verification.html ;
+            une fois remplie, « Exporter mes réponses » puis « Déposer les réponses » ici.</p>
+        </div>
+      </div>
       <div data-panel="liens" hidden>
         <div class="links">
           <a href="https://dashboard.stripe.com/" target="_blank" rel="noopener">Stripe<span>Paiements, abonnés, versements, factures</span></a>
@@ -589,7 +628,7 @@
 
   // ---------- Audience du site ----------
   var audLoaded = false;
-  var PAGES = { "/": "Accueil", "/en.html": "Accueil (anglais)", "/histoire.html": "Histoire", "/en-history.html": "Histoire (anglais)",
+  var PAGES = { "/": "Accueil", "/en.html": "Accueil (anglais)", "/histoire.html": "Histoire", "/en-history.html": "Histoire (anglais)", "/nouveautes.html": "Nouveautés", "/en-news.html": "Nouveautés (anglais)",
     "/bedoin.html": "Montée par Bédoin", "/malaucene.html": "Montée par Malaucène", "/sault.html": "Montée par Sault",
     "/en-bedoin.html": "Bédoin (anglais)", "/en-malaucene.html": "Malaucène (anglais)", "/en-sault.html": "Sault (anglais)",
     "/contact.html": "Contact", "/en-contact.html": "Contact (anglais)", "/installation.html": "Installation", "/en-installation.html": "Installation (anglais)",
@@ -804,6 +843,7 @@
     if (b.getAttribute("data-tab") === "ovh" && !ovhLoaded && token && !$("dash").hidden) loadOvh();
     if (b.getAttribute("data-tab") === "echeances" && !autoLoaded && token && !$("dash").hidden) loadAuto();
     if (b.getAttribute("data-tab") === "audience" && !audLoaded && token && !$("dash").hidden) loadAudience();
+    if (b.getAttribute("data-tab") === "parcours" && token && !$("dash").hidden) loadParcours();
   });
   // Groupes : n'affichent que leurs onglets ; un clic rouvre le dernier onglet consulté du groupe.
   var lastTab = {};
@@ -824,6 +864,104 @@
   };
   new MutationObserver(syncGroupBadge).observe($("badge"), { attributes: true, childList: true, characterData: true, subtree: true });
   new MutationObserver(syncGroupBadge).observe($("badgeBox"), { attributes: true, childList: true, characterData: true, subtree: true });
+  // ---------- Parcours déposés (9/12/2026, serveur : src/parcours.js ; PC : tools/parcours_console.py) ----------
+  // Le GPX est lu ici ; 500 m autour du départ (et de l'arrivée, sauf sommet) sont retirés AVANT l'envoi, comme
+  // tools/trim_home.py : derniers points à moins de 500 m à vol d'oiseau parmi les 3 premiers (derniers) km.
+  var parcPoints = null;
+  var ETATS_PARC = { recu: "reçu", en_cours: "fabrication", fiche: "fiche à remplir", reponses: "réponses reçues", valide: "validé", integre: "dans la mise à jour", erreur: "erreur" };
+  function hav(a, b) {
+    var r = Math.PI / 180, dla = (b[0] - a[0]) * r, dlo = (b[1] - a[1]) * r;
+    var h = Math.pow(Math.sin(dla / 2), 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.pow(Math.sin(dlo / 2), 2);
+    return 6371000 * 2 * Math.asin(Math.sqrt(h));
+  }
+  function lireGpx(texte) {
+    var doc = new DOMParser().parseFromString(texte, "application/xml");
+    var pts = Array.prototype.map.call(doc.querySelectorAll("trkpt, rtept"), function (n) {
+      var e = n.querySelector("ele");
+      return [+n.getAttribute("lat"), +n.getAttribute("lon"), e ? Math.round(+e.textContent * 10) / 10 : null];
+    }).filter(function (p) { return isFinite(p[0]) && isFinite(p[1]); });
+    // Points à moins de 5 m du précédent retirés (fichier plus léger, même tracé).
+    var out = [];
+    pts.forEach(function (p) { if (!out.length || hav(out[out.length - 1], p) >= 5) out.push([+p[0].toFixed(6), +p[1].toFixed(6), p[2]]); });
+    return out;
+  }
+  function couper(pts, garderFin) {
+    var cum = [0];
+    for (var i = 1; i < pts.length; i++) cum.push(cum[i - 1] + hav(pts[i - 1], pts[i]));
+    var total = cum[cum.length - 1], first = 0, last = pts.length - 1;
+    for (i = 0; i < pts.length && cum[i] <= 3000; i++) if (hav(pts[i], pts[0]) <= 500) first = i + 1;
+    if (!garderFin) for (i = pts.length - 1; i >= 0 && total - cum[i] <= 3000; i--) if (hav(pts[i], pts[pts.length - 1]) <= 500) last = i - 1;
+    return { points: pts.slice(first, last + 1), avant: cum[Math.min(first, pts.length - 1)], apres: garderFin ? 0 : total - cum[Math.max(last, 0)], total: total };
+  }
+  var slug = function (t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").replace(/^(\d)/, "p$1").slice(0, 40); };
+  function apercuParcours() {
+    var f = $("parcForm"), file = $("parcGpx").files[0];
+    parcPoints = null; $("parcEnvoyer").disabled = true;
+    if (!file) { $("parcApercu").textContent = "Choisis un fichier GPX."; return; }
+    file.text().then(function (t) {
+      var pts = lireGpx(t);
+      if (pts.length < 20) { $("parcApercu").textContent = "Ce fichier ne contient pas de trace lisible."; return; }
+      var c = couper(pts, f.sommet.checked);
+      var dplus = 0;
+      for (var i = 1; i < c.points.length; i++) { var dz = (c.points[i][2] || 0) - (c.points[i - 1][2] || 0); if (c.points[i][2] != null && c.points[i - 1][2] != null && dz > 0) dplus += dz; }
+      var km = (c.total - c.avant - c.apres) / 1000;
+      parcPoints = c.points;
+      $("parcApercu").innerHTML = "<strong>" + km.toFixed(1) + " km</strong>, environ " + Math.round(dplus) + " m de D+, " + c.points.length +
+        " points. Retirés pour ta vie privée : " + Math.round(c.avant) + " m au départ" + (f.sommet.checked ? " (arrivée gardée)" : ", " + Math.round(c.apres) + " m à l'arrivée") + ".";
+      if (!f.court.value && f.nom.value) f.court.value = slug(f.nom.value);
+      $("parcEnvoyer").disabled = false;
+    });
+  }
+  $("parcGpx").addEventListener("change", apercuParcours);
+  $("parcForm").sommet.addEventListener("change", apercuParcours);
+  $("parcForm").nom.addEventListener("input", function () { var c = $("parcForm").court; if (!c.dataset.touche) c.value = slug(this.value); });
+  $("parcForm").court.addEventListener("input", function () { this.dataset.touche = "1"; });
+  $("parcForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    if (!parcPoints) return;
+    $("parcEtat").textContent = "Envoi…";
+    post("/v1/admin/parcours", { nom: f.nom.value.trim(), court: f.court.value.trim(), accroche: f.accroche.value.trim(),
+      sommet: f.sommet.checked, vtt: f.vtt.checked, points: parcPoints }).then(function (r) {
+      $("parcEtat").textContent = "Déposé : " + r.km + " km. Le PC le prendra cette nuit.";
+      f.reset(); delete f.court.dataset.touche; parcPoints = null; $("parcEnvoyer").disabled = true; $("parcApercu").textContent = "Choisis un fichier GPX.";
+      loadParcours();
+    }).catch(function (err) {
+      var m = String(err.message);
+      $("parcEtat").textContent = /409/.test(m) ? "Cet identifiant est déjà pris." : /400/.test(m) ? "Refusé : vérifie le nom, l'identifiant et le fichier." : "Échec : " + m;
+    });
+  });
+  var parcReponsesPour = null;
+  function loadParcours() {
+    call("/v1/admin/parcours").then(function (r) {
+      var l = r.parcours || [];
+      if (!l.length) { $("parcListe").textContent = "Aucun parcours déposé."; return; }
+      $("parcListe").innerHTML = '<table class="list"><tr><th>Parcours</th><th>km</th><th>D+</th><th>Déposé</th><th>État</th><th></th></tr>' +
+        l.map(function (p) {
+          return "<tr><td><strong>" + esc(p.nom) + "</strong><br><span class=\"muted\">" + esc(p.court) + (p.vtt ? " · VTT" : "") + (p.sommet ? " · arrivée au sommet" : "") +
+            (p.accroche ? "<br>" + esc(p.accroche) : "") + "</span></td><td>" + (p.km == null ? "—" : p.km) + "</td><td>" + (p.denivele == null ? "—" : p.denivele + " m") +
+            "</td><td>" + dateFr(p.depose_le) + "</td><td><span class=\"etat " + esc(p.etat) + "\">" + esc(ETATS_PARC[p.etat] || p.etat) + "</span>" +
+            (p.note ? "<br><span class=\"muted\">" + esc(p.note) + "</span>" : "") + "</td><td>" +
+            (p.etat === "fiche" || p.etat === "reponses" ? '<button class="small" data-rep="' + esc(p.court) + '">Déposer les réponses</button> ' : "") +
+            (p.etat === "integre" ? "" : '<button class="ghost small" data-sup="' + esc(p.court) + '">Supprimer</button>') + "</td></tr>";
+        }).join("") + "</table>";
+    }).catch(function (e) { $("parcListe").textContent = "Liste indisponible : " + e.message; });
+  }
+  $("parcListe").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.sup && confirm("Supprimer le dépôt « " + b.dataset.sup + " » ?")) post("/v1/admin/parcours/supprimer", { court: b.dataset.sup }).then(loadParcours);
+    if (b.dataset.rep) { parcReponsesPour = b.dataset.rep; $("parcReponses").value = ""; $("parcReponses").click(); }
+  });
+  $("parcReponses").addEventListener("change", function () {
+    var file = this.files[0]; if (!file || !parcReponsesPour) return;
+    file.text().then(function (t) {
+      var r; try { r = JSON.parse(t); } catch (err) { alert("Ce fichier n'est pas un export de fiche."); return; }
+      var manque = (r.reponses || []).filter(function (x) { return ["ok", "ko", "nsp"].indexOf(x.reponse) < 0; });
+      if (manque.length) { alert("Il manque " + manque.length + " réponse(s) : km " + manque.map(function (x) { return x.km; }).join(", km ")); return; }
+      post("/v1/admin/parcours/reponses", { court: parcReponsesPour, reponses: r }).then(loadParcours)
+        .catch(function (err) { alert("Refusé : " + err.message); });
+    });
+  });
   showGroup("activite");
   try { var t = localStorage.getItem("mvo_admin_tab"); var tb = t && document.querySelector('#tabs button[data-tab="' + t + '"]'); if (tb) tb.click(); } catch (e) {}
   $("rub").addEventListener("change", loadMessages);
