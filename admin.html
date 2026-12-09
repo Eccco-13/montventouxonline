@@ -141,6 +141,12 @@
       <!-- Vue d'ensemble -->
       <div data-panel="vue">
         <div class="kpis" id="kpis"></div>
+        <div class="card"><h3>Joueurs : du lancement à la sortie <span class="muted" style="font-size: 14px">(30 derniers jours)</span></h3>
+          <div class="funnel" id="funnelJeu"></div>
+          <p class="muted small-note" id="modelesJeu"></p>
+          <p class="muted" style="font-size: 13px; margin: 8px 0 0">Mesure anonyme envoyée par le jeu à chaque lancement (à partir de la 1.1) :
+            sorties roulées au home trainer, kilomètres, home trainer connecté et son modèle (sans numéro de série). Les PC lancés avec une
+            version plus ancienne n'ont pas de mesure (« mesurés »). Les PC de développement sont exclus.</p></div>
         <div class="card">
           <h3>Joueurs par jour <span class="muted" style="font-size: 14px">(30 derniers jours ; en clair : abonnés)</span></h3>
           <div class="bars" id="bars"></div>
@@ -391,8 +397,27 @@
     ];
   }
 
+  // ---------- Joueurs : du lancement à la sortie (mesure anonyme du jeu 1.1, serveur src/mesure.js) ----------
+  function renderFunnelJeu() {
+    var e = data.entonnoir_joueurs;
+    if (!e) { $("funnelJeu").innerHTML = '<p class="muted">Pas encore de mesure (serveur à jour ?).</p>'; $("modelesJeu").textContent = ""; return; }
+    var pctJeu = function (n, d) { return d ? " · " + Math.round(100 * n / d) + " %" : ""; };
+    var steps = [
+      ["Lancé", e.lances, "PC qui ont ouvert le jeu" + (e.mesures < e.lances ? " (" + e.mesures + " mesurés)" : "")],
+      ["Home trainer", e.home_trainer, "connecté au moins une fois" + pctJeu(e.home_trainer, e.mesures)],
+      ["1re sortie", e.une_sortie, "sortie roulée au home trainer" + pctJeu(e.une_sortie, e.home_trainer)],
+      ["Régulier", e.trois_sorties, "3 sorties ou plus" + pctJeu(e.trois_sorties, e.une_sortie)],
+      ["Revenu", e.revenus, "lancé au moins 2 jours" + pctJeu(e.revenus, e.lances) + " · " + Number(e.km).toLocaleString("fr-FR") + " km roulés"],
+    ];
+    $("funnelJeu").innerHTML = steps.map(function (s) { return '<div><span class="step">' + esc(s[0]) + "</span><strong>" + s[1] + "</strong><span>" + esc(s[2]) + "</span></div>"; }).join("");
+    $("modelesJeu").textContent = e.modeles && e.modeles.length
+      ? "Home trainers : " + e.modeles.map(function (m) { return m.modele + " (" + m.pc + ")"; }).join(", ") + "."
+      : "Home trainers : aucun modèle connu pour l'instant.";
+  }
+
   // ---------- Vue d'ensemble ----------
   function renderOverview() {
+    renderFunnelJeu();
     var j = data.joueurs, a = data.abonnements, p = data.paiements, m = data.messages;
     var due = pendingDue();
     var late = due.filter(function (e) { return e.echeance && daysTo(e.echeance) < 0; }).length;
