@@ -1,2 +1,2 @@
 // Written by installer/build_release.ps1 (empty url: coming soon).
-window.MVO_DOWNLOAD = {"version": "1.0.2", "file": "MontVentouxOnline-Setup-1.0.2.exe", "size_mb": 276, "sha256": "45a3ab7861e8ee885e04cf100c4af5955bb42f49c76e8632cd7a036f07eb2a6b", "url": "https://github.com/Eccco-13/montventouxonline-telechargement/releases/download/v1.0.2/MontVentouxOnline-Setup-1.0.2.exe"};
+window.MVO_DOWNLOAD = {"version": "1.0.3", "file": "MontVentouxOnline-Setup-1.0.3.exe", "size_mb": 276, "sha256": "dc6c0c870e2d082f8ee3d411f260e79c85df8994b44fb864f943f79471e10463", "url": "https://github.com/Eccco-13/montventouxonline-telechargement/releases/download/v1.0.3/MontVentouxOnline-Setup-1.0.3.exe"};
