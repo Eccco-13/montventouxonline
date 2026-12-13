@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mont Ventoux Online — simulateur vélo pour home trainer connecté : le Mont Ventoux et le Vaucluse</title>
-  <meta name="description" content="Jeu et simulateur de vélo pour home trainer connecté : le Mont Ventoux par Bédoin, Malaucène et Sault, les Dentelles, Gordes et la Via Venaissia, 27 parcours réels du Vaucluse en Provence. Relief IGN, météo du jour, entraînement ERG. Essai gratuit, même au clavier.">
+  <meta name="description" content="Jeu et simulateur de vélo pour home trainer connecté : le Mont Ventoux par Bédoin, Malaucène et Sault, les Dentelles, Gordes et la Via Venaissia, 30 parcours réels du Vaucluse en Provence. Relief IGN, météo du jour, entraînement ERG. Essai gratuit, même au clavier.">
   <link rel="icon" type="image/png" href="img/icone.png">
   <link rel="stylesheet" href="style.css?v=24">
   <meta property="og:title" content="Mont Ventoux Online">
@@ -20,7 +20,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://montventouxonline.fr/#org", "name": "Mont Ventoux Online", "url": "https://montventouxonline.fr/", "logo": "https://montventouxonline.fr/img/logo.png", "email": "contact@montventouxonline.fr", "sameAs": ["https://www.strava.com/clubs/1096717"]}, {"@type": "WebSite", "@id": "https://montventouxonline.fr/#site", "name": "Mont Ventoux Online", "url": "https://montventouxonline.fr/", "inLanguage": ["fr", "en"], "publisher": {"@id": "https://montventouxonline.fr/#org"}}, {"@type": "VideoGame", "name": "Mont Ventoux Online", "url": "https://montventouxonline.fr/", "image": "https://montventouxonline.fr/img/hero.jpg", "description": "Jeu de vélo pour home trainer : le Mont Ventoux par ses trois versants et 27 parcours réels du Vaucluse.", "genre": ["Sports", "Simulation"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "GameApplication", "inLanguage": ["fr", "en"], "publisher": {"@id": "https://montventouxonline.fr/#org"}}]}
+  {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://montventouxonline.fr/#org", "name": "Mont Ventoux Online", "url": "https://montventouxonline.fr/", "logo": "https://montventouxonline.fr/img/logo.png", "email": "contact@montventouxonline.fr", "sameAs": ["https://www.strava.com/clubs/1096717"]}, {"@type": "WebSite", "@id": "https://montventouxonline.fr/#site", "name": "Mont Ventoux Online", "url": "https://montventouxonline.fr/", "inLanguage": ["fr", "en"], "publisher": {"@id": "https://montventouxonline.fr/#org"}}, {"@type": "VideoGame", "name": "Mont Ventoux Online", "url": "https://montventouxonline.fr/", "image": "https://montventouxonline.fr/img/hero.jpg", "description": "Jeu de vélo pour home trainer : le Mont Ventoux par ses trois versants et 30 parcours réels du Vaucluse.", "genre": ["Sports", "Simulation"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "GameApplication", "inLanguage": ["fr", "en"], "publisher": {"@id": "https://montventouxonline.fr/#org"}}]}
   </script>
   <link rel="stylesheet" href="chatbot/mvo-chatbot.css?v=3">
 </head>
@@ -72,8 +72,8 @@
 
 <div class="numbers">
   <div class="wrap">
-    <div><strong id="n-parcours" data-count="27">27</strong><span>parcours réels</span></div>
-    <div><strong id="n-km" data-count="533">533</strong><span>km de routes du Vaucluse</span></div>
+    <div><strong id="n-parcours" data-count="30">30</strong><span>parcours réels</span></div>
+    <div><strong id="n-km" data-count="566">566</strong><span>km de routes du Vaucluse</span></div>
     <div><strong data-count="3">3</strong><span>versants du Mont Ventoux</span></div>
     <div><strong data-count="1912" data-suffix=" m">1 912 m</strong><span>au sommet du Géant</span></div>
     <div><strong data-count="50">50</strong><span>niveaux à gravir</span></div>
@@ -125,6 +125,7 @@
       <button data-f="free">Gratuits</button>
       <button data-f="ventoux">Mont Ventoux</button>
       <button data-f="short">Moins de 40 km</button>
+      <button data-f="vtt">VTT</button>
       <button data-f="full">Sorties complètes</button>
     </div>
     <div class="atlas">
@@ -362,7 +363,7 @@
         <div class="price">5,99 € <small>/ mois</small></div>
         <p class="sub">Sans engagement, résiliable à tout moment. Renouvelé chaque mois à la date du paiement.</p>
         <ul class="ticks">
-          <li><strong>Les 27 parcours</strong>, dont les trois versants du Mont Ventoux</li>
+          <li><strong>Les 30 parcours</strong>, dont les trois versants du Mont Ventoux et trois sorties VTT</li>
           <li>Les nouveaux parcours, au fil des mois</li>
           <li>Séances et plans d'entraînement, tests de FTP</li>
           <li>Les 50 niveaux et tout ce qu'ils débloquent : maillots, cadres, casques</li>
@@ -525,7 +526,8 @@
     free: function (p) { return p.free; },
     ventoux: function (p) { return p.ventoux; },
     short: function (p) { return p.km <= 40; },
-    full: function (p) { return p.full; }
+    full: function (p) { return p.full; },
+    vtt: function (p) { return p.vtt; }
   };
   document.getElementById("filters").addEventListener("click", function (e) {
     var f = e.target.getAttribute("data-f");

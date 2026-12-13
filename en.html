@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mont Ventoux Online — cycling simulator for smart trainers: Mont Ventoux and Provence</title>
-  <meta name="description" content="Indoor cycling game and simulator for smart trainers: Mont Ventoux via Bédoin, Malaucène and Sault, the Dentelles, Gordes and the Via Venaissia, 27 real routes of the Vaucluse, Provence. IGN terrain, today's weather, ERG training. Free trial, even with the keyboard.">
+  <meta name="description" content="Indoor cycling game and simulator for smart trainers: Mont Ventoux via Bédoin, Malaucène and Sault, the Dentelles, Gordes and the Via Venaissia, 30 real routes of the Vaucluse, Provence. IGN terrain, today's weather, ERG training. Free trial, even with the keyboard.">
   <link rel="icon" type="image/png" href="img/icone.png">
   <link rel="stylesheet" href="style.css?v=24">
   <meta property="og:title" content="Mont Ventoux Online">
@@ -20,7 +20,7 @@
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://montventouxonline.fr/#org", "name": "Mont Ventoux Online", "url": "https://montventouxonline.fr/", "logo": "https://montventouxonline.fr/img/logo.png", "email": "contact@montventouxonline.fr", "sameAs": ["https://www.strava.com/clubs/1096717"]}, {"@type": "WebSite", "@id": "https://montventouxonline.fr/#site", "name": "Mont Ventoux Online", "url": "https://montventouxonline.fr/", "inLanguage": ["fr", "en"], "publisher": {"@id": "https://montventouxonline.fr/#org"}}, {"@type": "VideoGame", "name": "Mont Ventoux Online", "url": "https://montventouxonline.fr/en.html", "image": "https://montventouxonline.fr/img/hero.jpg", "description": "Smart-trainer cycling game: Mont Ventoux by its three sides and 27 real routes of the Vaucluse, Provence.", "genre": ["Sports", "Simulation"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "GameApplication", "inLanguage": ["fr", "en"], "publisher": {"@id": "https://montventouxonline.fr/#org"}}]}
+  {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://montventouxonline.fr/#org", "name": "Mont Ventoux Online", "url": "https://montventouxonline.fr/", "logo": "https://montventouxonline.fr/img/logo.png", "email": "contact@montventouxonline.fr", "sameAs": ["https://www.strava.com/clubs/1096717"]}, {"@type": "WebSite", "@id": "https://montventouxonline.fr/#site", "name": "Mont Ventoux Online", "url": "https://montventouxonline.fr/", "inLanguage": ["fr", "en"], "publisher": {"@id": "https://montventouxonline.fr/#org"}}, {"@type": "VideoGame", "name": "Mont Ventoux Online", "url": "https://montventouxonline.fr/en.html", "image": "https://montventouxonline.fr/img/hero.jpg", "description": "Smart-trainer cycling game: Mont Ventoux by its three sides and 30 real routes of the Vaucluse, Provence.", "genre": ["Sports", "Simulation"], "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "GameApplication", "inLanguage": ["fr", "en"], "publisher": {"@id": "https://montventouxonline.fr/#org"}}]}
   </script>
   <link rel="stylesheet" href="chatbot/mvo-chatbot.css?v=3">
 </head>
@@ -72,8 +72,8 @@
 
 <div class="numbers">
   <div class="wrap">
-    <div><strong id="n-parcours" data-count="27">27</strong><span>real routes</span></div>
-    <div><strong id="n-km" data-count="533">533</strong><span>km of Vaucluse roads</span></div>
+    <div><strong id="n-parcours" data-count="30">30</strong><span>real routes</span></div>
+    <div><strong id="n-km" data-count="566">566</strong><span>km of Vaucluse roads</span></div>
     <div><strong data-count="3">3</strong><span>sides of Mont Ventoux</span></div>
     <div><strong data-count="1912" data-suffix=" m">1,912 m</strong><span>at the top of the Giant</span></div>
     <div><strong data-count="50">50</strong><span>levels to climb</span></div>
@@ -125,6 +125,7 @@
       <button data-f="free">Free</button>
       <button data-f="ventoux">Mont Ventoux</button>
       <button data-f="short">Under 40 km</button>
+      <button data-f="vtt">Mountain bike</button>
       <button data-f="full">Full rides</button>
     </div>
     <div class="atlas">
@@ -362,7 +363,7 @@
         <div class="price">€5.99 <small>/ month</small></div>
         <p class="sub">No commitment, cancel at any time. Renews every month on the payment date.</p>
         <ul class="ticks">
-          <li><strong>All 27 routes</strong>, including all three sides of Mont Ventoux</li>
+          <li><strong>All 30 routes</strong>, including all three sides of Mont Ventoux and three mountain bike rides</li>
           <li>New routes, month after month</li>
           <li>Workouts and training plans, FTP tests</li>
           <li>All 50 levels and everything they unlock: jerseys, frames, helmets</li>
@@ -531,7 +532,8 @@
     free: function (p) { return p.free; },
     ventoux: function (p) { return p.ventoux; },
     short: function (p) { return p.km <= 40; },
-    full: function (p) { return p.full; }
+    full: function (p) { return p.full; },
+    vtt: function (p) { return p.vtt; }
   };
   document.getElementById("filters").addEventListener("click", function (e) {
     var f = e.target.getAttribute("data-f");
