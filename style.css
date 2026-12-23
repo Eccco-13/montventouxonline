@@ -130,6 +130,10 @@ details p { color: var(--muted); margin: 10px 0 0; }
 footer { border-top: 1px solid var(--line); padding: 40px 0 60px; color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 footer a { color: var(--muted); }
+footer .social { flex-basis: 100%; display: flex; gap: 8px; margin-left: -10px; }
+footer .social a { display: flex; padding: 10px; }
+footer .social a:hover, footer .social a:focus-visible { color: var(--text); }
+footer .social svg { width: 24px; height: 24px; fill: currentColor; }
 
 /* Pages légales */
 .legal { padding-top: 60px; padding-bottom: 80px; overflow-wrap: anywhere; }
